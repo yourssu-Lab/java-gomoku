@@ -34,7 +34,7 @@ public class Board {
 	}
 	public void print(){
 		printLine();
-		for(int row = 15 ; row >0 ; row--){
+		for(int row = 14 ; row >0 ; row--){
 			System.out.printf("%2d", row+1);
 			for(int col = 0 ; col < 15; col++){
 				System.out.print(convertToCharacter(board[row][col])+" ");
