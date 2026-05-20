@@ -12,7 +12,7 @@ public class Application {
 
         Board board = new Board();
         Rule rule = new Rule();
-        Game game = new Game(board, rule);
+        Game game   = new Game(board, rule);
         game.run();
     }
 }
