@@ -34,10 +34,10 @@ export function Board({ size, stones, onCellClick, disabled }: BoardProps) {
               >
                 {stone && (
                   <div
-                    className={`absolute inset-1 rounded-full ${
+                    className={`absolute inset-1.5 rounded-full transition-all duration-300 transform scale-100 ${
                       stone === 'BLACK'
-                        ? 'bg-black shadow-md'
-                        : 'bg-white shadow-md border-2 border-gray-400'
+                        ? 'bg-gradient-to-br from-neutral-600 via-neutral-800 to-neutral-950 shadow-[inset_0_2px_3px_rgba(255,255,255,0.35),0_3px_5px_rgba(0,0,0,0.7)] border border-neutral-900'
+                        : 'bg-gradient-to-br from-white via-zinc-50 to-neutral-300 shadow-[inset_0_-2px_3px_rgba(0,0,0,0.2),0_3px_5px_rgba(0,0,0,0.4)] border border-neutral-300/80'
                     }`}
                   />
                 )}

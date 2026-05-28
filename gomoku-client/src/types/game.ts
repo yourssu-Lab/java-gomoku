@@ -21,20 +21,12 @@ export interface GameState {
   stones: Stone[];
 }
 
-export interface ApiResponse<T> {
-  timestamp: string;
-  result: T;
-}
-
-export interface ApiError {
-  timestamp: string;
-  error: string;
+export interface GomokuResponseDto {
+  nextTurn: Player;
+  isFinished: boolean;
+  board: (Player | null)[][];
 }
 
 export interface CreateGameRequest {
   boardSize?: number;
-}
-
-export interface PlaceStoneRequest {
-  position: Position;
 }

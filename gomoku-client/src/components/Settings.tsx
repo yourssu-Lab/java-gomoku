@@ -34,13 +34,17 @@ export function Settings({ onClose }: SettingsProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-gray-800">Settings</h2>
+    <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center z-50">
+      <div className="bg-slate-900 border border-slate-800 text-slate-100 rounded-2xl shadow-2xl p-6 max-w-md w-full mx-4 animate-in fade-in zoom-in-95 duration-200">
+        
+        {/* Header */}
+        <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+            ⚙️ 설정 (Settings)
+          </h2>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700 text-2xl leading-none"
+            className="text-slate-400 hover:text-white text-2xl leading-none transition-colors"
           >
             ×
           </button>
@@ -48,92 +52,93 @@ export function Settings({ onClose }: SettingsProps) {
 
         <div className="space-y-6">
           {/* MSW Toggle */}
-          <div className="border-b pb-4">
+          <div className="border-b border-slate-800 pb-5">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-gray-800">Use Mock API</h3>
-                <p className="text-sm text-gray-600 mt-1">
-                  Enable MSW (Mock Service Worker) for testing without backend
+                <h3 className="font-semibold text-slate-200">가상 API 사용 (Mock API)</h3>
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                  백엔드 서버 없이 프론트 단독 테스트를 수행할 때 켭니다. (MSW Mock 활성화)
                 </p>
               </div>
               <button
                 onClick={handleToggleMock}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  useMock ? 'bg-blue-600' : 'bg-gray-300'
+                className={`relative inline-flex h-6.5 w-12 items-center rounded-full transition-colors cursor-pointer ${
+                  useMock ? 'bg-indigo-600' : 'bg-slate-700'
                 }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                    useMock ? 'translate-x-6' : 'translate-x-1'
+                  className={`inline-block h-4.5 w-4.5 transform rounded-full bg-white transition-transform ${
+                    useMock ? 'translate-x-6.5' : 'translate-x-1'
                   }`}
                 />
               </button>
             </div>
             {!useMock && (
-              <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-800">
-                Page will reload when toggled
+              <div className="mt-3 p-2 bg-indigo-950/30 border border-indigo-900/40 rounded-xl text-xs text-indigo-300">
+                ⚠️ 변경 시 화면이 자동으로 다시 로드됩니다.
               </div>
             )}
           </div>
 
           {/* Backend URL */}
           <div>
-            <h3 className="font-semibold text-gray-800 mb-2">Backend API URL</h3>
-            <p className="text-sm text-gray-600 mb-3">
+            <h3 className="font-semibold text-slate-200 mb-1">백엔드 API 서버 URL</h3>
+            <p className="text-xs text-slate-400 mb-3 leading-relaxed">
               {useMock
-                ? 'Mock API is active. This URL is ignored.'
-                : 'Enter the backend server URL'}
+                ? '현재 가상 API 모드가 활성화되어 설정이 무시됩니다.'
+                : '리액트 클라이언트가 통신할 스프링 부트 주소를 입력하세요.'}
             </p>
             <input
               type="text"
               value={backendUrl}
               onChange={(e) => setBackendUrlState(e.target.value)}
               disabled={useMock}
-              placeholder="http://localhost:8080/api/v1"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed text-sm font-mono"
+              placeholder="http://localhost:8080/api"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             />
-            <div className="flex gap-2 mt-3">
+            <div className="flex gap-2 mt-4">
               <button
                 onClick={handleSaveUrl}
                 disabled={useMock}
-                className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm font-semibold transition-colors"
+                className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-2 px-4 rounded-xl text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
-                Save URL
+                저장하기
               </button>
               <button
                 onClick={handleReset}
                 disabled={useMock}
-                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed text-sm font-semibold transition-colors"
+                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
-                Reset
+                초기화
               </button>
             </div>
             {showSaved && (
-              <div className="mt-2 p-2 bg-green-50 border border-green-200 rounded text-xs text-green-800">
-                Backend URL saved successfully!
+              <div className="mt-3 p-2 bg-emerald-950/30 border border-emerald-900/40 rounded-xl text-xs text-emerald-300 text-center">
+                백엔드 서버 URL이 성공적으로 저장되었습니다!
               </div>
             )}
           </div>
 
           {/* Info */}
-          <div className="bg-blue-50 border border-blue-200 rounded p-3">
-            <p className="text-xs text-blue-800">
-              <strong>Current Mode:</strong> {useMock ? 'Mock API' : 'Real Backend'}
-              <br />
-              <strong>API Endpoint:</strong>{' '}
-              <code className="bg-blue-100 px-1 rounded">
+          <div className="bg-slate-950 border border-slate-850 rounded-xl p-3.5 text-xs text-slate-400 space-y-1 font-mono">
+            <div>
+              <strong className="text-indigo-400">Mode:</strong> {useMock ? 'Mock API' : 'Real Backend'}
+            </div>
+            <div className="truncate">
+              <strong className="text-indigo-400">Endpoint:</strong>{' '}
+              <code className="bg-slate-900 text-slate-300 px-1 py-0.5 rounded">
                 {useMock ? '/api/v1' : backendUrl}
               </code>
-            </p>
+            </div>
           </div>
         </div>
 
-        <div className="mt-6 pt-4 border-t">
+        <div className="mt-6 pt-4 border-t border-slate-800">
           <button
             onClick={onClose}
-            className="w-full bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700 font-semibold transition-colors"
+            className="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 py-3 rounded-xl font-semibold transition-colors cursor-pointer"
           >
-            Close
+            닫기
           </button>
         </div>
       </div>

@@ -3,11 +3,10 @@ const STORAGE_KEYS = {
   BACKEND_URL: 'gomoku_backend_url',
 } as const;
 
-export const DEFAULT_BACKEND_URL = 'http://localhost:8080/api/v1';
+export const DEFAULT_BACKEND_URL = 'http://localhost:8080/api';
 
 export function getUseMock(): boolean {
-  const stored = localStorage.getItem(STORAGE_KEYS.USE_MOCK);
-  return stored === null ? true : stored === 'true';
+  return false;
 }
 
 export function setUseMock(value: boolean): void {
