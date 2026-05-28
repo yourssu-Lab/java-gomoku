@@ -1,6 +1,8 @@
 package com.yourssu.controller;
 
-@FunctionalInterface
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
 public interface Controller {
     void run();
 }
